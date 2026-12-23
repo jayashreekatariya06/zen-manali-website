@@ -1,0 +1,308 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* FOREST & IVORY: Deep Forest Green, Muted Sage, Warm Ivory, Natural Stone, Muted Antique Gold, Dark Text. Everything else is derived from them. */
+  --pine: #263B32;  /* Deep Forest Green: hero, gallery, story cards, footer, booking CTA */
+  --forest: #1B2B24;  /* Deep Forest Green, one step darker: navbar, elevated cards, text on gold buttons */
+  --ink: #29332D;  /* Dark Text: headings and body on Warm Ivory */
+  --gold: #B49A70;  /* Muted Antique Gold: buttons, small highlights, active indicators */
+  --gold-hover: #C4AD88;  /* Muted Antique Gold, lifted */
+  --mist: #F3EFE5;  /* Warm Ivory: primary text on dark */
+  --ash: #D5C9B5;  /* Natural Stone: secondary text on dark */
+  --sage: #F3EFE5;  /* Warm Ivory: light editorial section background */
+
+  /* Tints mixed only from the colours above */
+  --moss: #526B58;          /* Muted Sage: reviews, subtle accents (Warm Ivory text on it is 5:1) */
+  --smoky: var(--moss);
+  --taupe: #D5C9B5;         /* Natural Stone: dividers, quiet backgrounds */
+  --slate: color-mix(in srgb, var(--smoky) 40%, var(--pine));  /* secondary dark section */
+  --num-font: var(--font-bodoni), 'Bodoni Moda', 'Bodoni 72', Didot, 'Didot LT STD', 'Playfair Display', ui-serif, Georgia, serif;  /* numerals only */
+  --gold-line: rgba(180, 154, 112, 0.32);  /* 1px borders on dark surfaces */
+  --forest-line: color-mix(in srgb, var(--forest) 18%, transparent);      /* 1px borders on light surfaces */
+  --gold-deep: color-mix(in srgb, var(--gold) 55%, var(--forest));  /* small champagne icons on light surfaces (4.5:1+) */
+  --sage-deep: color-mix(in srgb, var(--taupe) 30%, var(--sage));  /* alternate light section */
+  --sage-lift: color-mix(in srgb, #fff 55%, var(--sage));  /* light card surface on Warm Stone */
+
+  /* semantic aliases (the page is dark by default; light sections opt in with Sage + Forest text) */
+  --background: var(--pine);
+  --foreground: var(--mist);
+  --card: var(--forest);
+  --card-foreground: var(--mist);
+  --popover: var(--forest);
+  --popover-foreground: var(--mist);
+  --primary: var(--gold);
+  --primary-foreground: var(--pine);
+  --secondary: var(--forest);
+  --secondary-foreground: var(--mist);
+  --muted: var(--forest);
+  --muted-foreground: var(--ash);
+  --accent: var(--forest);
+  --accent-foreground: var(--mist);
+  --destructive: #b42318;
+  --border: var(--gold-line);
+  --input: var(--gold-line);
+  --ring: var(--gold);
+  --radius: 1.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  --color-pine: var(--pine);
+  --color-forest: var(--forest);
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-deep: var(--gold-deep);
+  --color-mist: var(--mist);
+  --color-ash: var(--ash);
+  --color-sage: var(--sage);
+  --color-smoky: var(--smoky);
+  --color-moss: var(--moss);
+  --color-ink: var(--ink);
+  --color-taupe: var(--taupe);
+  --color-slate: var(--slate);
+  --color-sage-deep: var(--sage-deep);
+  --color-sage-lift: var(--sage-lift);
+  --color-hairline: var(--gold-line);
+  --color-hairline-light: var(--forest-line);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 38s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-kenburns: kenburns 28s ease-out forwards;
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+  --animate-cue: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-1%, -0.6%, 0); }
+}
+@keyframes drift {
+  from { transform: translate3d(-6%, 0, 0); opacity: 0.35; }
+  to { transform: translate3d(6%, -2%, 0); opacity: 0.6; }
+}
+@keyframes cue {
+  from { transform: translate3d(0, -100%, 0); }
+  to { transform: translate3d(0, 200%, 0); }
+}
+@keyframes snowfall {
+  from { transform: translate3d(0, -10vh, 0); }
+  to { transform: translate3d(2vw, 105vh, 0); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--pine);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  /* Champagne Gold has too little contrast on Soft Botanical Sage, so light sections switch the ring to Forest. */
+  [data-light] :focus-visible {
+    outline-color: var(--forest);
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+@utility container-zen {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
+}
+
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+@utility num {
+  /* Luxury Didone numerals: thick stems, hairline strokes, sharp serifs. Numbers only, never running text. */
+  font-family: var(--num-font);
+  font-weight: 400;
+  font-style: normal;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: 'lnum' 1, 'kern' 1;
+  font-kerning: normal;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-rendering: geometricPrecision;
+}
+
+/* Smaller lowercase unit beside a large figure ("400m", "1.2km"): sits on the baseline. */
+@utility num-unit {
+  font-size: 0.5em;
+  letter-spacing: 0.04em;
+  margin-left: 0.14em;
+}
+
+/* Currency sign: smaller, raised, so the figure stays the hero. */
+@utility num-cur {
+  font-size: 0.55em;
+  vertical-align: 0.5em;
+  margin-right: 0.12em;
+  letter-spacing: 0;
+}
+
+/* A figure inside a line of small sans text ("Up to 2 Guests"). */
+@utility num-inline {
+  font-size: 1.14em;
+  letter-spacing: 0.02em;
+}
+
+@utility text-hero {
+  font-size: clamp(2.75rem, 8vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+@utility text-section {
+  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+
+/* Static paper grain (~2% intensity). Sits above the section background, below its content. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.20  0 0 0 0 0.18  0 0 0 1.1 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+.grain-dark::before {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95  0 0 0 0 0.94  0 0 0 0 0.90  0 0 0 1.1 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Smooth dark/light transitions: the last 4rem of a section dissolves into the colour of the next one.
+   Sits inside the section's own bottom padding, so it never sits under content. */
+.seam::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--seam-to));
+}
+.seam-pine { --seam-to: var(--pine); }
+.seam-sage { --seam-to: var(--sage); }
+.seam-sage-deep { --seam-to: var(--sage-deep); }
+
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: rgba(240, 235, 226, 0.85);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Elegant link underline: grows from the left on hover / keyboard focus */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 350ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms ease;
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .snowflake {
+    display: none;
+  }
+}
